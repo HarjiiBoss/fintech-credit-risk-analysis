@@ -43,9 +43,11 @@ than raw count.
 
 Every dimension points the same direction: defaulters are younger,
 lower-income, hold fewer open credit lines, and have more dependents.
-This is a coherent approval-calibration gap — traditional criteria alone
-(income, credit line count) would systematically under-price risk for
-this profile without behavioral/exposure signals layered in (Pillars 1-2).
+These are differences between averages in one snapshot.
+
+> **Correction, 22 December 2026:** this section previously described the result as an
+> approval-calibration gap. The data has no applications, approvals, declines
+> or prices, so it cannot show how well approval criteria work.
 
 ## Key Outputs (per execution guide)
 1. ✅ Approval process risk flags — dependency ratio × income (3-4

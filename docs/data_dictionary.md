@@ -27,7 +27,7 @@ This project does **not** interpret these values as Nigerian income levels. Inst
 
 | Column | Data Type | Business Meaning | Project Notes |
 |----------|-----------|-----------------|---------------|
-| `id` | INT | Unique borrower identifier | Renamed from the unnamed index column in the raw dataset. Used only as a unique key. |
+| `id` | INT | Row number in Kaggle's file | Renamed from the unnamed index column in the raw dataset. Used only as a unique key; it does not show that borrowers are distinct. |
 | `SeriousDlqin2yrs` | TINYINT | Indicates whether the borrower became **90+ days delinquent within the following two years** | Binary target variable (0 = No, 1 = Yes). Positive class represents **6.68%** of the dataset. |
 | `RevolvingUtilizationOfUnsecuredLines` | DOUBLE | Percentage of available revolving unsecured credit currently being used | Values above 1 (>100%) were retained and flagged because they proved highly predictive of default. |
 | `age` | INT | Borrower's age in years | One invalid record (`age = 0`) removed during Phase 1. |
@@ -51,10 +51,11 @@ The following variables were created during the analytical workflow and exist on
 | `income_missing` | Boolean | Indicates whether MonthlyIncome was missing in the original dataset. |
 | `utilization_extreme_flag` | Boolean | Flags utilization values greater than 100%; identified as a strong early-warning signal. |
 | `delinquency_data_error_flag` | Boolean | Flags known placeholder values (96 and 98) in delinquency fields. |
-| `frequency_score` | Integer (0–3) | Frequency of historical delinquency events across all delinquency variables. |
+| `frequency_score` | Integer (0–19) | Total late payments across the three delinquency variables; borrowers with 96/98 codes are given 2. |
+| `frequency_binned` | Integer (0–3) | `frequency_score` grouped as 0, 1, 2–3 and 4 or more. |
 | `recency_proxy_score` | Integer (0–3) | Proxy for repayment recency using the most severe delinquency bucket reached. |
 | `severity_score` | Integer (0–3) | Financial stress score derived from Debt Ratio quartiles. |
-| `behavioral_risk_score` | Integer | Composite behavioral credit risk score. |
+| `composite_risk_score` | Integer (0–9) | Behavioral risk score: `frequency_binned` + `recency_proxy_score` + `severity_score`. |
 | `risk_tier` | Category | Final behavioral borrower classification (Low, Medium, High, Critical). |
 | `utilization_score` | Integer (0–3) | Exposure score derived from revolving credit utilization. |
 | `debt_ratio_score` | Integer (0–3) | Exposure score derived from Debt Ratio for borrowers with valid income only. |
@@ -108,4 +109,4 @@ The Tableau dashboards use **one master analytical dataset**:
 data/processed/cs_training_exposure_scored.csv
 ```
 
-This dataset contains all original variables, engineered features, behavioral risk scores, exposure metrics, and classification tiers required for reporting.
+The file is rebuilt locally by the notebooks and is not published in this repository. It contains all original variables, engineered features, behavioral risk scores, exposure metrics, and classification tiers required for reporting.

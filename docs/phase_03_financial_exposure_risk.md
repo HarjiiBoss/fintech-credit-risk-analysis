@@ -3,7 +3,7 @@
 **Date:** 2026-07-14  
 **Status:** ✅ Complete  
 **Core Question:** Where is the business failing to capture or protect revenue it should have earned?  
-**Output Dataset:** `data/processed/cs_training_exposure_scored.csv` (149,999 rows × 26 columns)
+**Output Dataset:** `data/processed/cs_training_exposure_scored.csv` (149,999 rows × 27 columns; rebuilt by the notebook, not published)
 
 ---
 
@@ -72,6 +72,8 @@ Utilization values are treated as unreliable whenever:
 Instead, this borrower segment is evaluated using its observed default behaviour.
 
 Although utilization is invalid, this segment still records the **highest portfolio default rate (25.64%)**, suggesting elevated thin-file or credit-access risk.
+
+> **Added 22 December 2026:** 267 of the 1,888 borrowers in this segment also carry the 96/98 placeholder codes. Without them, the segment's default rate is 20.85%, still the highest of the credit-line bands.
 
 ### Corrected Credit Line Segmentation
 

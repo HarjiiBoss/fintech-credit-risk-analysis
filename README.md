@@ -47,7 +47,7 @@ The question, scope, metric definitions and known risks are recorded in [PROJECT
 
 ![Executive Overview Dashboard](tableau/screenshots/01_executive_overview.png)
 
-Provides a high-level view of portfolio default risk, behavioral risk tiers, financial exposure, and the compounding relationship between borrower risk and exposure.
+Provides a high-level view of portfolio default risk, behavioral risk tiers, financial exposure, and how default rates change across borrower risk and exposure together.
 
 ---
 
@@ -122,6 +122,7 @@ fintech-credit-risk-analysis/
 | Original Records | 150,000 borrowers |
 | Processed Records | 149,999 borrowers |
 | Dataset Type | Consumer Credit Risk |
+| Files in this repository | Aggregated results only. Borrower-level files are not included; the notebooks rebuild them from the Kaggle download |
 | Target Variable | Serious delinquency within two years (90+ days past due) |
 
 ### Methodological Note
@@ -192,7 +193,7 @@ The workflow combines:
 - Borrowers in their 20s (11.73%) and 30s (10.07%) had the highest observed default rates of the five age bands.
 - Borrowers with at least one 30–59 day late payment were about 5.7× as likely to also have a 90+ day late payment on record (18.13% against 3.17%). Both groups are measured at the same snapshot, so this is an association, not a recorded progression, and it uses the late-payment counts rather than the default target.
 - The Behavioral Risk Score segmented borrowers into Low, Medium, High, and Critical tiers with clear differences in observed default rates.
-- The 269 borrowers carrying placeholder delinquency codes 96/98 had a 54.65% observed default rate, the strongest single risk signal identified in the analysis.
+- The 269 borrowers carrying placeholder delinquency codes 96/98 had a 54.65% observed default rate, against 6.60% for everyone else. Among borrowers with genuine counts, those with three or more 90+ day late payments defaulted more often still (61.68% of 1,271).
 - Borrowers in their 30s within the lowest income quartile defaulted at 12.49%, nearly twice the overall portfolio baseline.
 
 ### Financial Exposure Risk
@@ -222,7 +223,8 @@ The workflow combines:
 - A chi-square test confirmed that default rate differences across behavioral risk tiers are statistically significant (p < 0.001), not sampling variation.
 - A two-proportion z-test quantified the Low-vs-Critical default rate gap at a 95% confidence interval of 43.5–46.2 percentage points.
 - A logistic regression model, evaluated on a held-out test set, achieved an AUC of 0.8349 (Gini 0.6699), correctly identifying 72% of actual defaulters at a precision of 20%.
-- The tier rules and debt-ratio quartiles were set using all 149,999 borrowers, including the 30,000 later held out for testing, so the test-set AUC may be somewhat optimistic.
+- The tier rules and debt-ratio quartiles were set using all 149,999 borrowers, including the 30,000 later held out for testing, so the test-set AUC may be somewhat optimistic. Resetting the quartiles on the training borrowers alone left the AUC at 0.835; the hand-set tier cut-offs remain untested.
+- Utilization adds information beyond the tiers. A few extreme values (maximum 50,708) hid this in the published regression; with utilization capped at 1, its coefficient is 2.09 (p < 0.001).
 - Model outputs are default-risk scores rather than calibrated Probability of Default estimates, since class weighting was used to address the 6.68% class imbalance.
 
 ---
@@ -246,7 +248,7 @@ The workflow combines:
 This repository includes:
 - SQL scripts for database creation, validation, and business analysis
 - Python notebooks covering ETL, cleaning, feature engineering, and scoring
-- Processed and feature-engineered datasets
+- Notebooks that rebuild the processed and feature-engineered datasets
 - Behavioral Risk Score methodology
 - Exposure Index methodology
 - Four-dashboard Tableau reporting application
@@ -292,6 +294,7 @@ Comprehensive project documentation is available in the docs/ directory.
    - `02_risk_scoring.ipynb`
    - `03_exposure_analysis.ipynb`
    - `07_inference_and_prediction.ipynb`
+   - `07b_correction_checks.ipynb` (evidence for the December 2026 corrections)
 8. Open the Tableau workbook or view the published Tableau Public dashboard.
 
 ---
@@ -367,6 +370,20 @@ All SQL scripts, Python notebooks, feature engineering, documentation, dashboard
 ---
 
 ## Corrections
+
+**22 December 2026**
+
+A review of the finished project found explanations that the data does not support. The default rates, tiers and published model are unchanged. The evidence is in `notebooks/07b_correction_checks.ipynb` and the `outputs/check_*.csv` files.
+
+- **Utilization in the model:** the Phase 7 record and project page said utilization was not significant because the tiers had already absorbed its signal. The cause was a small number of extreme values. With utilization capped at 1 and nothing else changed, its coefficient moves from about 0 to 2.09 (p < 0.001), the exposure-tier coefficients turn negative, and the AUC is 0.854. That AUC is a diagnostic on a test set already in use, not a new headline result.
+- **Late-payment counts:** Phase 1 said the three counts correlate at 0.98–0.99 and so measure the same behaviour. The 269 borrowers with 96/98 codes create that correlation. Without them it is 0.22–0.31.
+- **"Strongest single risk signal":** this was said of the 96/98 codes (54.65%). Borrowers with three or more genuine 90+ day late payments defaulted at 61.68%. The claim is removed.
+- **Distinct borrowers:** the charter marked this as validated because no `id` repeats. `id` is only the row number in Kaggle's file. Ignoring it, 767 rows repeat an earlier row in every column, and the data cannot show whether they are copies or different people.
+- **Debt ratio in the behavioural score:** Phase 3 found debt ratio unreliable when income is missing, but the Phase 2 score still uses it for those borrowers. 28,109 of the 29,731 received the top debt score. The Medium tier's 3.98% default rate is 5.13% among borrowers with known income.
+- **"Compound at the extremes":** removed. Between the Low and High exposure tiers, the default rate rises 6.1× within the Low risk tier. Between the Low and Critical exposure tiers, it rises 1.3× within the Critical risk tier, though that gap is larger in percentage points (13.7 against 5.8).
+- **Extreme utilization:** 37.25% was described as more than six times the 6.68% portfolio rate. It is 5.6× that rate, and 6.2× the 5.99% rate of the other borrowers.
+- **Approval criteria:** headings implied the analysis found gaps in approval decisions. The data has no applications, approvals or declines, so the wording now describes borrower characteristics only.
+- **Borrower-level file:** `cs_training_exposure_scored.csv` is no longer published, because Kaggle's competition page does not say the data may be redistributed.
 
 **29 October 2026**
 

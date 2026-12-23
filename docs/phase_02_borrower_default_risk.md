@@ -117,14 +117,16 @@ A new feature—
 
 ### Finding
 
-This became the strongest single borrower-risk indicator discovered during the project.
+These borrowers defaulted far more often than the rest of the population.
 
 | Group | Default Rate |
 |:---|---:|
 | Flagged borrowers | **54.65%** |
 | Remaining borrowers | **6.60%** |
 
-This represents an **8.3× increase** in observed default risk.
+This is **8.3×** the observed default rate of the remaining borrowers.
+
+> **Correction, 22 December 2026:** this was previously called the strongest single indicator. Borrowers with three or more genuine 90+ day late payments defaulted at 61.68% (n = 1,271). See README → Corrections.
 
 Accordingly, flagged borrowers were automatically assigned to the **Critical** risk tier.
 
@@ -148,7 +150,9 @@ Borrowers classified as **Critical** default at:
 - **21×** the rate of Low-risk borrowers
 - **7×** the overall portfolio default rate
 
-This validates the behavioral risk scoring methodology.
+This shows that the tiers separate observed default rates in the data they were designed on.
+
+> **Added 22 December 2026:** the debt-ratio component also scores borrowers with missing income, for whom Phase 3 found the ratio unreliable. 28,109 of the 29,731 received the top debt score, and 23,484 sit in the Medium tier with a 1.88% default rate. Among borrowers with known income, the Medium tier's rate is 5.13%. The tiers are unchanged.
 
 ---
 
@@ -157,7 +161,7 @@ This validates the behavioral risk scoring methodology.
 - ✅ Default risk decreases steadily with both age and income.
 - ✅ Borrowers in their **30s with the lowest income** represent the highest-risk demographic segment.
 - ✅ A prior **30–59 day delinquency** is one of the strongest behavioral warning signals.
-- ✅ Placeholder delinquency codes (96/98) unexpectedly became the single strongest predictor of default.
+- ✅ Borrowers with placeholder delinquency codes (96/98) defaulted at 54.65%, against 6.60% for the rest.
 - ✅ The behavioral risk scoring framework produces well-separated and interpretable risk tiers.
 
 ---

@@ -1380,7 +1380,7 @@
         <calculation class='tableau' formula='IF [exposure_tier] = &quot;Indeterminate (income missing)&quot; THEN [SeriousDlqin2yrs] END' />
       </column>
       <column caption='Delinquency_Data_Error_Tooltip_Note' datatype='string' name='[Calculation_5018264233664536]' role='dimension' type='nominal'>
-        <calculation class='tableau' formula='IF [delinquency_data_error_flag] = TRUE THEN&#10;&quot;Insight: 269 borrowers (0.18%) carry placeholder delinquency codes (96/98), not genuine payment counts. This data-quality artifact showed the strongest observed default signal in the analysis and was investigated rather than discarded.&quot;&#10;ELSE&#10;&quot;&quot;&#10;END' />
+        <calculation class='tableau' formula='IF [delinquency_data_error_flag] = TRUE THEN&#10;&quot;Insight: 269 borrowers (0.18%) carry placeholder delinquency codes (96/98), not genuine payment counts. These borrowers defaulted at 54.65%, against 6.60% for the rest, so the codes were investigated rather than discarded.&quot;&#10;ELSE&#10;&quot;&quot;&#10;END' />
       </column>
       <column caption='Low_Risk_Exposure_Note' datatype='string' name='[Calculation_5018264247459866]' role='dimension' type='nominal'>
         <calculation class='tableau' formula='IF [risk_tier] = &quot;Low&quot; THEN&#10;    &quot;This view is filtered to Low behavioral risk borrowers only.&quot;&#10;ELSE&#10;    &quot;&quot;&#10;END' />
@@ -4260,20 +4260,20 @@
             </encodings>
             <customized-tooltip>
               <formatted-text>
-                <run fontcolor='#000000' fontname='Tableau Light' fontsize='8' italic='true'>Strongest Observed Risk Signal</run>
+                <run fontcolor='#000000' fontname='Tableau Light' fontsize='8' italic='true'>Placeholder-Code Default Rate</run>
                 <run>Æ&#10;&#10;</run>
                 <run fontcolor='#000000' fontname='Tableau Light' fontsize='8' italic='true'>Borrowers carrying placeholder delinquency codes (</run>
                 <run bold='true' fontcolor='#000000' fontname='Tableau Light' fontsize='8' italic='true'>96/98</run>
                 <run fontcolor='#000000' fontname='Tableau Light' fontsize='8' italic='true'>) recorded a </run>
                 <run bold='true' fontcolor='#000000' fontname='Tableau Light' fontsize='8' italic='true'><![CDATA[<[federated.0l6wklt0usoimd1as64wt0mplcod].[usr:Calculation_5018263526354946:qk]>]]></run>
-                <run fontcolor='#000000' fontname='Tableau Light' fontsize='8' italic='true'> default rate — the strongest observed risk signal in this analysis.</run>
+                <run fontcolor='#000000' fontname='Tableau Light' fontsize='8' italic='true'> default rate, against 6.60% for all other borrowers.</run>
                 <run>Æ&#10;&#10;</run>
                 <run fontcolor='#000000' fontname='Tableau Light' fontsize='8' italic='true'>These values were investigated as a data-quality artifact rather than automatically discarded.</run>
               </formatted-text>
             </customized-tooltip>
             <customized-label>
               <formatted-text>
-                <run bold='true' fontalignment='0' fontcolor='#a9b4c2' fontsize='10'>Strongest Observed Risk Signal </run>
+                <run bold='true' fontalignment='0' fontcolor='#a9b4c2' fontsize='10'>Placeholder-Code Default Rate </run>
                 <run fontalignment='0'>Æ&#10;</run>
                 <run bold='true' fontalignment='0' fontcolor='#d4af37' fontname='Tableau Bold' fontsize='24'><![CDATA[<[federated.0l6wklt0usoimd1as64wt0mplcod].[usr:Calculation_5018263526354946:qk]>]]></run>
               </formatted-text>
@@ -6250,7 +6250,7 @@
               <calculation class='tableau' formula='COUNT([id])' />
             </column>
             <column caption='Delinquency_Data_Error_Tooltip_Note' datatype='string' name='[Calculation_5018264233664536]' role='dimension' type='nominal'>
-              <calculation class='tableau' formula='IF [delinquency_data_error_flag] = TRUE THEN&#10;&quot;Insight: 269 borrowers (0.18%) carry placeholder delinquency codes (96/98), not genuine payment counts. This data-quality artifact showed the strongest observed default signal in the analysis and was investigated rather than discarded.&quot;&#10;ELSE&#10;&quot;&quot;&#10;END' />
+              <calculation class='tableau' formula='IF [delinquency_data_error_flag] = TRUE THEN&#10;&quot;Insight: 269 borrowers (0.18%) carry placeholder delinquency codes (96/98), not genuine payment counts. These borrowers defaulted at 54.65%, against 6.60% for the rest, so the codes were investigated rather than discarded.&quot;&#10;ELSE&#10;&quot;&quot;&#10;END' />
             </column>
             <column datatype='integer' name='[SeriousDlqin2yrs]' role='measure' type='quantitative' />
             <column caption='Age Band' datatype='string' name='[age_band]' role='dimension' type='nominal' />
@@ -9361,7 +9361,7 @@
                 <formatted-text>
                   <run bold='true' fontcolor='#ffffff' fontsize='18'>Operational Inefficiency</run>
                   <run>Æ&#10;</run>
-                  <run bold='true' fontcolor='#a9b4c2' fontname='Tableau Light' fontsize='8'>Where approval criteria create avoidable risk</run>
+                  <run bold='true' fontcolor='#a9b4c2' fontname='Tableau Light' fontsize='8'>Borrower characteristics linked with higher default rates</run>
                 </formatted-text>
                 <zone-style>
                   <format attr='border-color' value='#000000' />
@@ -9578,7 +9578,7 @@
                     <run fontcolor='#a9b4c2' fontname='Google Sans Text'>Credit-line risk is non-linear: borrowers with 0 open lines had a 25.6% default rate, while 16+ lines also showed elevated risk.</run>
                     <run>Æ&#10;</run>
                     <run bold='true' fontcolor='#a9b4c2'>• </run>
-                    <run fontcolor='#a9b4c2' fontname='Google Sans Text'>Household dependency compounds income risk: low-income borrowers with 3+ dependents defaulted at more than twice the rate of comparable borrowers with no dependents.</run>
+                    <run fontcolor='#a9b4c2' fontname='Google Sans Text'>Low-income borrowers with 3–4 dependents defaulted at more than twice the rate of those with none.</run>
                     <run>Æ&#10;</run>
                     <run bold='true' fontcolor='#a9b4c2'>• </run>
                     <run fontcolor='#a9b4c2' fontname='Google Sans Text'>Risk is multi-factor: age, income, credit lines, and dependents all contribute to borrower differentiation.</run>
@@ -9718,7 +9718,7 @@
                   <formatted-text>
                     <run bold='true' fontcolor='#ffffff' fontsize='18'>Operational Inefficiency</run>
                     <run>Æ&#10;</run>
-                    <run bold='true' fontcolor='#a9b4c2' fontname='Tableau Light' fontsize='8'>Where approval criteria create avoidable risk</run>
+                    <run bold='true' fontcolor='#a9b4c2' fontname='Tableau Light' fontsize='8'>Borrower characteristics linked with higher default rates</run>
                   </formatted-text>
                   <zone-style>
                     <format attr='border-color' value='#000000' />
@@ -9919,7 +9919,7 @@
                     <run fontcolor='#a9b4c2' fontname='Google Sans Text'>Credit-line risk is non-linear: borrowers with 0 open lines had a 25.6% default rate, while 16+ lines also showed elevated risk.</run>
                     <run>Æ&#10;</run>
                     <run bold='true' fontcolor='#a9b4c2'>• </run>
-                    <run fontcolor='#a9b4c2' fontname='Google Sans Text'>Household dependency compounds income risk: low-income borrowers with 3+ dependents defaulted at more than twice the rate of comparable borrowers with no dependents.</run>
+                    <run fontcolor='#a9b4c2' fontname='Google Sans Text'>Low-income borrowers with 3–4 dependents defaulted at more than twice the rate of those with none.</run>
                     <run>Æ&#10;</run>
                     <run bold='true' fontcolor='#a9b4c2'>• </run>
                     <run fontcolor='#a9b4c2' fontname='Google Sans Text'>Risk is multi-factor: age, income, credit lines, and dependents all contribute to borrower differentiation.</run>
