@@ -1,2 +1,6 @@
 # Figures checked by hand that no saved output holds (Data Analysis Playbook v3.4)
 0.9999999  # utilisation placeholder for zero-credit-line borrowers; from the Phase 3 record, query result not saved
+50,708  # maximum utilisation; recalculated from the scored file, which is no longer published
+90.04%  # share of missing-income borrowers with DebtRatio > 10 (26,771 of 29,731); recalculated from the scored file
+5.7×    # 18.13% / 3.17% = 5.72, from outputs/sql_p1_delinquency_progression.csv and its baseline file
+44.9    # 47.11% - 2.23% = 44.88 points, the Critical and Low risk tier default rates
