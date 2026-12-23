@@ -39,6 +39,8 @@ The result is a bureau-independent credit risk framework designed to demonstrate
 
 The question, scope, metric definitions and known risks are recorded in [PROJECT_INFO.md](PROJECT_INFO.md), written retrospectively in October 2026.
 
+The case for a credit team in ten slides, plus backup: [docs/credit_review_slides.pdf](docs/credit_review_slides.pdf)
+
 ---
 
 # 🖥️ Dashboard Preview
@@ -95,6 +97,7 @@ fintech-credit-risk-analysis/
 │   ├── phase_06_business_insights_recommendations.md
 │   ├── phase_07_inference_prediction.md
 │   ├── data_dictionary.md
+│   ├── credit_review_slides.pdf
 │   ├── project_glossary.md
 │   ├── security_notes.md
 │   └── tableau_blueprint.md
@@ -275,6 +278,7 @@ Comprehensive project documentation is available in the docs/ directory.
 | phase_05_dashboard_design_documentation.md | Tableau dashboard design, architecture, and validation |
 | phase_06_business_insights_recommendations.md | Business insights and evidence-based recommendations |
 | phase_07_inference_prediction.md | Statistical inference and default-risk predictive modeling |
+| [credit_review_slides.pdf](docs/credit_review_slides.pdf) | The slides for a credit team: which borrowers to review by hand, what that catches, and the limits |
 | data_dictionary.md | Original dataset fields and engineered variables |
 | project_glossary.md | Credit risk and fintech terminology |
 | security_notes.md | Security practices and environment configuration |
