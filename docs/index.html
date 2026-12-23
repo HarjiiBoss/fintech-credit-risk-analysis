@@ -654,9 +654,9 @@
         <div class="kpi-context">vs. 2.23% for Low tier</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Strongest Risk Signal</div>
+        <div class="kpi-label">Placeholder-Code Default Rate</div>
         <div class="kpi-value warning">54.65%</div>
-        <div class="kpi-context">placeholder delinquency codes 96/98</div>
+        <div class="kpi-context">269 borrowers with codes 96/98</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Peak Combined Risk</div>
@@ -673,13 +673,13 @@
 
   <!-- ═══ DASHBOARD PREVIEW ═══ -->
   <section>
-    <h2 class="reveal">Four Dashboards, One Compounding Risk Story</h2>
+    <h2 class="reveal">Four Dashboards, One Risk Story</h2>
     <p class="hero-bio reveal" style="margin-bottom: 2.5rem;">Built in Tableau Public using a consistent navy/gold visual system — SQL and Python compute every score in advance, Tableau presents and lets the viewer filter and explore. Each dashboard moves from "what is the portfolio's risk position?" to "where specifically should underwriting act?"</p>
 
     <div class="dashboard-wrap reveal">
       <img src="https://raw.githubusercontent.com/HarjiiBoss/fintech-credit-risk-analysis/main/tableau/screenshots/01_executive_overview.png" alt="Executive Overview Dashboard" />
     </div>
-    <div class="dashboard-caption reveal">01 — Executive Overview: portfolio KPIs and the Risk × Exposure compounding heatmap</div>
+    <div class="dashboard-caption reveal">01 — Executive Overview: portfolio KPIs and the Risk × Exposure heatmap</div>
 
     <div class="dashboard-wrap reveal">
       <img src="https://raw.githubusercontent.com/HarjiiBoss/fintech-credit-risk-analysis/main/tableau/screenshots/02_borrower_default_risk.png" alt="Borrower Default Risk Dashboard" />
@@ -694,7 +694,7 @@
     <div class="dashboard-wrap reveal">
       <img src="https://raw.githubusercontent.com/HarjiiBoss/fintech-credit-risk-analysis/main/tableau/screenshots/04_operational_inefficiency.png" alt="Operational Inefficiency Dashboard" />
     </div>
-    <div class="dashboard-caption reveal">04 — Operational Inefficiency: credit-line proliferation, dependency burden, and approval-criteria gaps</div>
+    <div class="dashboard-caption reveal">04 — Operational Inefficiency: credit-line proliferation, dependency burden, and borrower characteristics</div>
   </section>
 
   <!-- ═══ BORROWER DEFAULT RISK FINDINGS ═══ -->
@@ -705,8 +705,8 @@
 
       <div class="finding-card">
         <div class="finding-category">Data Quality Signal</div>
-        <div class="finding-title">A Placeholder Data-Error Code Was the Strongest Risk Signal Found</div>
-        <div class="finding-body">269 borrowers carrying placeholder delinquency codes (96/98) — clearly not genuine payment counts — recorded a <span class="danger">54.65%</span> observed default rate, versus 6.60% for the rest of the population. Investigated rather than discarded, it became the single strongest observed risk signal in the dataset.</div>
+        <div class="finding-title">Borrowers With a Placeholder Code Defaulted at 54.65%</div>
+        <div class="finding-body">269 borrowers carrying placeholder delinquency codes (96/98) — clearly not genuine payment counts — recorded a <span class="danger">54.65%</span> observed default rate, versus 6.60% for the rest of the population. The codes were investigated rather than discarded. Among genuine counts, three or more 90+ day late payments went with a higher rate still (61.68%).</div>
         <div class="finding-number">01</div>
       </div>
       
@@ -757,7 +757,7 @@
       <div class="finding-card">
         <div class="finding-category">Missing Data</div>
         <div class="finding-title">Missing Income Borrowers Preserved as a Monitored Segment</div>
-        <div class="finding-body">19.82% of borrowers could not be scored on the Exposure Index due to missing income. Rather than fabricating a score, they were labeled Indeterminate their empirical default rate of <strong>5.61%</strong> fell between the observed default rates of the Low and Moderate tiers.</div>
+        <div class="finding-body">19.82% of borrowers could not be scored on the Exposure Index due to missing income. Rather than fabricating a score, they were labeled Indeterminate; their empirical default rate of <strong>5.61%</strong> fell between the observed default rates of the Low and Moderate tiers.</div>
         <div class="finding-number">07</div>
       </div>
 
@@ -773,7 +773,7 @@
 
   <!-- ═══ OPERATIONAL INEFFICIENCY FINDINGS ═══ -->
   <section>
-    <h2 class="reveal">Where Approval Criteria Create Avoidable Risk</h2>
+    <h2 class="reveal">Borrower Characteristics Linked With Higher Default Rates</h2>
 
     <div class="findings-grid reveal">
 
@@ -792,7 +792,7 @@
       </div>
 
       <div class="finding-card">
-        <div class="finding-category">Approval Calibration</div>
+        <div class="finding-category">Borrower Profile</div>
         <div class="finding-title">Defaulters Differ Consistently Across Every Measured Characteristic</div>
         <div class="finding-body">Defaulters averaged <strong>45.9 years old</strong> versus 51.7 for non-defaulters, alongside observed differences in income, open credit lines, and dependents — suggesting that default risk is associated with multiple borrower characteristics rather than a single measured variable.</div>
         <div class="finding-number">11</div>
@@ -823,7 +823,7 @@
       <div class="finding-card">
         <div class="finding-category">Prediction</div>
         <div class="finding-title">Logistic Regression Reaches an AUC of 0.83 on Held-Out Data</div>
-        <div class="finding-body">Using risk tier, exposure tier, age, utilization and the data-quality flag, the model scores <strong>AUC 0.8349 (Gini 0.67)</strong> on the test set. Risk and exposure tiers carry the model: once they are included, the data-quality flag and utilization are no longer significant, because both already feed the tiers.</div>
+        <div class="finding-body">Using risk tier, exposure tier, age, utilization and the data-quality flag, the model scores <strong>AUC 0.8349 (Gini 0.67)</strong> on the test set. Utilization adds information beyond the tiers: a few extreme values hid this in the published regression, and it is strongly significant (p &lt; 0.001) once capped at 1.</div>
         <div class="finding-number">13</div>
       </div>
 
@@ -843,7 +843,7 @@
 
     <div class="data-note reveal">
       <div class="data-note-label">Model Limits</div>
-      <p>The scores rank borrowers by risk but are not calibrated probabilities of default, because class weighting was used in training. Expected loss cannot be computed: the data has no loan balance, credit limit or recovery fields. The tiers are engineered from borrower characteristics, so their predictive strength validates the segmentation; it does not show that they cause default. The tier rules were set on all 149,999 borrowers, including the 30,000 held out for testing, so the test-set AUC may be somewhat optimistic.</p>
+      <p>The scores rank borrowers by risk but are not calibrated probabilities of default, because class weighting was used in training. Expected loss cannot be computed: the data has no loan balance, credit limit or recovery fields. The tiers are engineered from borrower characteristics, so their predictive strength does not show that they cause default. A plain regression on the original variables ranks borrowers slightly better (AUC 0.856), so the tiers are used because they are readable, not because they are more accurate. The tier rules were set on all 149,999 borrowers, including the 30,000 held out for testing, so the test-set AUC may be somewhat optimistic. Resetting the debt-ratio quartiles on training borrowers alone left it at 0.835; the hand-set cut-offs are untested.</p>
     </div>
   </section>
 
@@ -860,7 +860,7 @@
         </div>
         <div class="insight-right">
           <div class="insight-title">Investigate Anomalous Values Before Removing Them</div>
-          <div class="insight-text">Unusual or placeholder codes may contain the strongest available risk signal, as demonstrated by the <strong>54.65%</strong> default-rate finding. Automatic removal risks discarding potentially meaningful risk information.</div>
+          <div class="insight-text">Unusual or placeholder codes may carry risk information, as demonstrated by the <strong>54.65%</strong> default-rate finding. Automatic removal risks discarding potentially meaningful risk information.</div>
         </div>
       </div>
 
@@ -893,7 +893,7 @@
         </div>
         <div class="insight-right">
           <div class="insight-title">Weight Dependency Burden Alongside Income</div>
-          <div class="insight-text">Borrowers with 3+ dependents in the lowest income quartile default at more than twice the rate of income-matched peers with no dependents — a borrower characteristic that may be overlooked in income-only assessment.</div>
+          <div class="insight-text">Borrowers with 3–4 dependents in the lowest income quartile default at more than twice the rate of income-matched peers with no dependents — a borrower characteristic that may be overlooked in income-only assessment.</div>
         </div>
       </div>
 

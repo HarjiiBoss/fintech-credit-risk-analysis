@@ -23,7 +23,7 @@ The documentation is organized to mirror the project's analytical workflow. Each
 | `phase_04_operational_inefficiency.md` | Evaluates operational lending inefficiencies, approval quality, portfolio characteristics, and opportunities to improve lending decisions. |
 | `phase_05_dashboard_design_documentation.md` | Documents the dashboard design process, including KPI selection, chart selection, layout decisions, interactivity, visual hierarchy, and how analytical findings were translated into decision-ready dashboards. |
 | `phase_06_business_insights_recommendations.md` | Consolidates the project's key business insights, evidence-backed recommendations, limitations, and potential actions for improving lending decisions, managing borrower risk, and reducing financial exposure. |
-| `phase_07_inference_prediction.md` | Chi-square and two-proportion z-tests on the risk tiers, and a logistic regression evaluated on a held-out test set. |
+| `phase_07_inference_prediction.md` | Chi-square and two-proportion z-tests on the risk tiers, and a logistic regression evaluated on a held-out test set, with the December 2026 correction checks. |
 
 ---
 
@@ -126,4 +126,4 @@ Throughout the project, all documentation follows these principles:
 
 ---
 
-**Last Updated:** October 2026
+**Last Updated:** December 2026

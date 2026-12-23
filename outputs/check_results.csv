@@ -1,0 +1,41 @@
+check,measure,value
+1 published model,AUC on the test set,0.8349
+1 published model,"AUC 95% bootstrap interval, low",0.825
+1 published model,"AUC 95% bootstrap interval, high",0.845
+2 utilisation,"coefficient, uncapped",-4e-05
+2 utilisation,"coefficient, capped at 1",2.09
+2 utilisation,AUC with utilisation capped at 1,0.854
+3 late-payment correlation,"lowest pair, all borrowers",0.98
+3 late-payment correlation,"highest pair, all borrowers",0.99
+3 late-payment correlation,"lowest pair, without 96/98 codes",0.22
+3 late-payment correlation,"highest pair, without 96/98 codes",0.31
+4 strongest signal,"default rate %, 96/98 codes",54.65
+4 strongest signal,borrowers with 3+ late payments of 90+ days,1271.0
+4 strongest signal,"default rate %, 3+ late payments of 90+ days",61.68
+4 strongest signal,"90+ day late rate % given a 30-59, without codes",17.21
+4 strongest signal,"ratio to borrowers with no 30-59, without codes",5.4
+5 repeated rows,rows repeating an earlier row,767.0
+5 repeated rows,"of those, with income missing",668.0
+6 debt ratio,missing-income borrowers,29731.0
+6 debt ratio,"of those, given the top debt score (3)",28109.0
+6 debt ratio,missing-income borrowers in the Medium tier,23484.0
+6 debt ratio,"default rate %, Medium tier with income missing",1.88
+6 debt ratio,"default rate %, Medium tier with income known",5.13
+6 debt ratio,"AUC, full behavioural score",0.776
+6 debt ratio,"AUC, late-payment parts only",0.779
+7 risk x exposure,"Low risk tier: High vs Low exposure, ratio",6.1
+7 risk x exposure,"Low risk tier: High minus Low exposure, points",5.8
+7 risk x exposure,"Critical risk tier: Critical vs Low exposure, ratio",1.3
+7 risk x exposure,"Critical risk tier: Critical minus Low exposure, points",13.7
+8 zero credit lines,borrowers,1888.0
+8 zero credit lines,"of those, with 96/98 codes",267.0
+8 zero credit lines,"default rate %, all",25.64
+8 zero credit lines,"default rate %, without codes",20.85
+9 training-only quartiles,borrowers whose tier changes,61.0
+9 training-only quartiles,AUC on the test set,0.835
+10 benchmarks,"AUC, risk tier alone",0.778
+10 benchmarks,"AUC, logistic regression on original variables",0.856
+10 calibration,"AUC, same model without class weighting",0.835
+10 calibration,"actual default rate %, test set",6.68
+10 calibration,"average predicted %, published (class-weighted)",35.7
+10 calibration,"average predicted %, without class weighting",6.6

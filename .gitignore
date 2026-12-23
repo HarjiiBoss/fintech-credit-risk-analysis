@@ -9,10 +9,9 @@
 # Raw datasets are downloaded separately from Kaggle
 data/raw/*.csv
 
-# Processed datasets are intentionally tracked because they
-# are project outputs used by Tableau and documentation.
-# Uncomment the line below if you ever decide to ignore them.
-# data/processed/*.csv
+# Processed files hold borrower-level rows from the Kaggle data, so they
+# are rebuilt locally by the notebooks and not published.
+data/processed/*.csv
 
 # ==========================================================
 # macOS

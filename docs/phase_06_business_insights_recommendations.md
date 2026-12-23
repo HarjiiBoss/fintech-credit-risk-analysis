@@ -10,8 +10,8 @@ Translate SQL, Python risk-scoring, and dashboard findings into actionable busin
 
 The analysis identified three primary business challenges:
 
-- **Behavioral risk and financial exposure represent distinct risk dimensions that compound at the extremes.** Borrowers classified as Critical on both dimensions default at approximately **8.2× the portfolio baseline**.
-- **Data-quality anomalies, when investigated rather than automatically discarded, revealed the strongest observed risk signal in the analysis.**
+- **Behavioral risk and financial exposure are different risk dimensions, and the highest default rate is where both are Critical.** Borrowers classified as Critical on both dimensions default at approximately **8.2× the portfolio baseline**.
+- **Data-quality anomalies carried risk information. Borrowers with placeholder delinquency codes defaulted at 54.65%, against 6.60% for the rest.**
 - **Approval-relevant borrower characteristics — age, income, credit line count, and household size — show consistent differences between defaulters and non-defaulters, supporting a more multi-factor approach to underwriting.**
 
 Together, these findings identify a **Critical Risk + Critical Exposure segment with a 55.0% observed default rate**, compared with the **6.68% portfolio baseline**.
@@ -22,7 +22,9 @@ Together, these findings identify a **Critical Risk + Critical Exposure segment 
 
 ## Borrower Risk Insights
 
-### Insight 1 — A data-quality artifact is the strongest observed risk signal
+### Insight 1 — A data-quality artifact carries a strong risk signal
+
+> **Correction, 22 December 2026:** the heading previously said "the strongest observed risk signal". Borrowers with three or more genuine 90+ day late payments defaulted at 61.68%. See README → Corrections.
 
 **Finding**
 
@@ -88,7 +90,9 @@ Excluding this population would reduce portfolio visibility, while assigning fab
 
 ---
 
-### Insight 3 — Behavioral risk and exposure compound at the extremes
+### Insight 3 — The highest default rate is where both risk and exposure are Critical
+
+> **Correction, 22 December 2026:** the heading previously said the two "compound at the extremes". Exposure separates default rates by 6.1× within the Low risk tier (Low to High exposure) and by 1.3× within the Critical risk tier (Low to Critical exposure).
 
 **Finding**
 

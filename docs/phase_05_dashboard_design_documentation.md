@@ -226,7 +226,7 @@ Summarises the highest-priority underwriting and portfolio-monitoring actions.
 
 ### Business Story
 
-Behavioral risk and financial exposure represent distinct dimensions of borrower risk that compound at the extremes.
+Behavioral risk and financial exposure are different dimensions of borrower risk, and the highest observed default rate is where both are Critical.
 
 Borrowers classified as Critical on both dimensions default at 55.0%, approximately 8.2 times the 6.68% portfolio baseline and materially above either dimension alone.
 
@@ -249,7 +249,7 @@ Identify which borrower segments are most likely to default and surface the stro
 - Overall Default Rate
 - Critical Risk Default Rate
 - Highest Risk Default Rate
-- Strongest Observed Risk Signal
+- Placeholder-Code Default Rate
 
 **Supporting Charts**
 - Default Rate by Delinquency Data-Error Flag
@@ -271,7 +271,7 @@ Provides targeted actions focused on anomaly investigation, segment-level review
 
 Default risk is not evenly distributed across borrower segments.
 
-Placeholder delinquency codes — although clearly anomalous — produced the strongest observed default signal in the dataset. Separately, the combination of age and income identifies materially higher-risk borrower segments, while a single 30–59 day delinquency is associated with a substantial increase in the likelihood of serious delinquency.
+Borrowers with placeholder delinquency codes defaulted at 54.65%, against 6.60% for the rest. Separately, the combination of age and income identifies materially higher-risk borrower segments, while borrowers with at least one 30–59 day late payment are more likely to also have a 90+ day late payment on record.
 
 ---
 

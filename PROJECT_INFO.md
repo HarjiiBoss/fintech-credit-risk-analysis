@@ -14,7 +14,7 @@
 | Tools | MySQL (SQL analysis), Python with pandas, SciPy, statsmodels and scikit-learn (cleaning, scoring, modelling), Tableau Public (reporting) |
 | Author | Taofeek Salami |
 | Analysis period | July–August 2026 |
-| Status | Complete; revised October 2026 (see README → Corrections) |
+| Status | Complete; revised October and December 2026 (see README → Corrections) |
 
 ---
 
@@ -87,7 +87,7 @@ Kaggle *Give Me Some Credit*, file `cs-training.csv`: 150,000 borrowers and 11 c
 
 # Metric Definitions
 
-The unit of analysis is one borrower. SQL results are saved in `outputs/`; scored data is in `data/processed/cs_training_exposure_scored.csv`.
+The unit of analysis is one borrower. SQL results are saved in `outputs/`; the scored data is rebuilt locally by the notebooks as `data/processed/cs_training_exposure_scored.csv` and is not published.
 
 | Metric | Calculation | Denominator | Time window | Units |
 |--------|-------------|-------------|-------------|-------|
@@ -107,7 +107,8 @@ The unit of analysis is one borrower. SQL results are saved in `outputs/`; score
 | Risk | Effect | How it was handled |
 |------|--------|--------------------|
 | Score design used the outcome | The 96/98 placeholder group was set to Critical, and zero-credit-line borrowers given the top utilisation score, after their default rates (54.65% and 25.64%) were seen on the full data | Stated in the phase records; tier results are described as observed separation, not out-of-sample validation |
-| Test set not held out from design | Tier cut-offs and debt-ratio quartiles were set on all 149,999 borrowers, including the 20% later used to test the model | The test-set AUC may be somewhat optimistic; noted in the README; a fresh split before feature design is listed as next work |
+| Test set not held out from design | Tier cut-offs and debt-ratio quartiles were set on all 149,999 borrowers, including the 20% later used to test the model | The test-set AUC may be somewhat optimistic; noted in the README; a fresh split before feature design is listed as next work. Resetting the quartiles on training borrowers alone left the AUC at 0.835 (`outputs/check_results.csv`) |
+| Debt ratio used where income is missing | 28,109 of the 29,731 missing-income borrowers received the top debt score in the behavioural risk score, although Phase 3 found the ratio unreliable for them | Found in December 2026. Tiers left unchanged and the effect reported: the Medium tier's default rate is 3.98% overall and 5.13% with known income |
 | Related variables | Age, income, dependents and late payments are related, so a high rate in one group may reflect another | Reported as associations only |
 | Snapshot data | No dates, so no trends, cohorts or causes | Stated in the phase records and summaries |
 | US data for a Nigerian use case | Rates will not carry over to another market | Framed as a transferable method, not a description of Nigerian borrowers |
@@ -121,14 +122,14 @@ The unit of analysis is one borrower. SQL results are saved in `outputs/`; score
 | Late-payment counts of 96 and 98 are placeholder codes, not real counts | Partially validated | All 269 borrowers with them carry the same code across all three count columns ([phase_02_borrower_default_risk.md](docs/phase_02_borrower_default_risk.md)) |
 | Utilisation is not meaningful for borrowers with zero open credit lines | Partially validated | 1,878 of the 1,888 such borrowers (99.5%) had a utilisation of exactly 0.9999999 ([phase_03_financial_exposure_risk.md](docs/phase_03_financial_exposure_risk.md)) |
 | Debt ratio is not meaningful where income is missing | Partially validated | 90.04% of missing-income borrowers have a debt ratio above 10 ([phase_03_financial_exposure_risk.md](docs/phase_03_financial_exposure_risk.md)) |
-| The 150,000 rows are distinct borrowers | Validated | No duplicate IDs ([phase_01_data_cleaning_eda.md](docs/phase_01_data_cleaning_eda.md)) |
+| The 150,000 rows are distinct borrowers | Not validated | `id` is the row number in Kaggle's file, so unique IDs show nothing about borrowers. Ignoring `id`, 767 rows repeat an earlier row in every column (`outputs/check_results.csv`) |
 
 ---
 
 # Deliverables
 
-- Five SQL scripts and 14 CSV outputs
-- Four notebooks: cleaning, risk scoring, exposure analysis, inference and prediction
+- Five SQL scripts and their 15 CSV outputs
+- Five notebooks: cleaning, risk scoring, exposure analysis, inference and prediction, and correction checks with four result tables
 - Tableau Public workbook with four dashboards
 - Phase records 0–7, data dictionary, glossary and the project page
 
@@ -142,3 +143,4 @@ The unit of analysis is one borrower. SQL results are saved in `outputs/`; score
 | 27 Aug 2026 | Phase 7 added: significance tests and logistic regression |
 | 26 Oct 2026 | Phase 7 added to the project page |
 | 29 Oct 2026 | 30–59 day finding corrected (see README → Corrections); this charter written retrospectively; Published Surfaces added |
+| 22 Dec 2026 | Explanations corrected after a review, with evidence in `notebooks/07b_correction_checks.ipynb`; borrower-level file no longer published (see README → Corrections) |

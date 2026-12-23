@@ -103,14 +103,17 @@ consistent with the Phase 2 finding that default risk decreases with
 age.
 
 delinquency_data_error_flag and RevolvingUtilizationOfUnsecuredLines
-are not significant in this model. Both are components already
-absorbed into the tier variables: flagged borrowers were
-automatically assigned to risk_tier Critical in Phase 2, and
-utilization was one of two inputs to exposure_index in Phase 3. Once
-the engineered tier variables are included, the individual
-contribution of these underlying variables is no longer statistically
-distinguishable in this specification — not evidence that utilization
-or delinquency history are unimportant.
+are not significant in this specification. For utilization, the cause is
+a small number of extreme values (maximum 50,708), which flatten its
+coefficient. With utilization capped at 1 and nothing else changed, its
+coefficient is 2.09 (p < 0.001), the data-error flag is also significant
+(-0.50, p < 0.001) and the exposure_tier coefficients turn negative,
+because utilization and exposure_tier now share the same information.
+Coefficients on overlapping features should not be read one at a time.
+
+> **Correction, 22 December 2026:** this section previously said utilization
+> was not significant because the tiers had already absorbed its signal.
+> Evidence: notebooks/07b_correction_checks.ipynb, section 2.
 
 ## Model Evaluation (scikit-learn)
 
@@ -136,6 +139,30 @@ The model achieved an AUC of 0.8349 (Gini = 0.6699), indicating
 strong discrimination between defaulters and non-defaulters on the
 held-out test set.
 
+## Further Checks (added 22 December 2026)
+
+From notebooks/07b_correction_checks.ipynb, on the same test set.
+
+| Check | Result |
+|:---|---:|
+| 95% bootstrap interval for the AUC | 0.825 to 0.845 |
+| AUC with debt-ratio quartiles set on training borrowers only | 0.835 |
+| AUC of risk_tier alone | 0.778 |
+| AUC of the same model without class weighting | 0.835 |
+| AUC with utilization capped at 1 | 0.854 |
+| AUC of a logistic regression on the original variables | 0.856 |
+| Average predicted probability with class weighting | 35.7% |
+| Average predicted probability without class weighting | 6.6% |
+| Actual default rate in the test set | 6.68% |
+
+A plain regression on the original variables ranks borrowers slightly
+better than the tier-based model, so the case for the tiers is that they
+can be read and explained, not that they are more accurate. Class
+weighting did not improve the ranking, and it pushed the predicted
+probabilities far above the actual default rate. These checks were chosen
+after the full data had been studied, so they are diagnostics rather than
+new results.
+
 ---
 
 # Business Interpretation
@@ -154,8 +181,8 @@ at Default.
 
 Because risk_tier and exposure_tier are engineered variables derived
 from underlying borrower characteristics, their strong predictive
-performance is interpreted as validation of the constructed
-segmentation methodology, not as independent evidence that these
+performance shows that the constructed segmentation carries risk
+information in this data, not independent evidence that these
 variables are causally responsible for default.
 
 ---
@@ -169,9 +196,8 @@ variables are causally responsible for default.
 - ✅ Logistic regression identifies risk_tier and exposure_tier as
   the dominant predictors in this model, with larger positive
   coefficients generally corresponding to more severe tiers
-- ✅ delinquency_data_error_flag and utilization lose significance
-  once tier variables are included — their signal is already
-  captured, not lost
+- ✅ Utilization adds information beyond the tiers once its extreme
+  values are capped (corrected December 2026)
 - ✅ Model achieves AUC 0.8349 / Gini 0.6699, indicating strong
   discrimination on the held-out test set
 - ✅ Model outputs are default-risk scores, not calibrated PD;
@@ -183,6 +209,7 @@ variables are causally responsible for default.
 
 - `outputs/chart_roc_curve.png`
 - `notebooks/07_inference_and_prediction.ipynb`
+- `notebooks/07b_correction_checks.ipynb` and `outputs/check_*.csv` (added December 2026)
 
 ---
 

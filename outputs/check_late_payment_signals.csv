@@ -1,0 +1,17 @@
+signal,borrowers,default_rate_pct
+4 or more late payments of 90+ days,604,66.06
+5 or more late payments of 90+ days,313,65.18
+5 or more late payments of 60-89 days,63,63.49
+4 or more late payments of 60-89 days,168,62.5
+3 or more late payments of 90+ days,1271,61.68
+3 or more late payments of 60-89 days,486,58.64
+2 or more late payments of 90+ days,2826,55.2
+96/98 placeholder code,269,54.65
+2 or more late payments of 60-89 days,1604,52.74
+5 or more late payments of 30-59 days,581,47.16
+4 or more late payments of 30-59 days,1328,44.58
+1 or more late payments of 90+ days,8069,41.21
+3 or more late payments of 30-59 days,3082,39.26
+1 or more late payments of 60-89 days,7335,35.76
+2 or more late payments of 30-59 days,7680,31.63
+1 or more late payments of 30-59 days,23712,20.4

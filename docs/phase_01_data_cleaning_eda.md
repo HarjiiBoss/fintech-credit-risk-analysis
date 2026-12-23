@@ -21,7 +21,8 @@ This phase established the data quality baseline for the project by auditing mis
 | Total records (cleaned) | 149,999 |
 | Missing `MonthlyIncome` | 29,731 (19.82%) |
 | Missing `NumberOfDependents` | 3,924 (2.62%) |
-| Duplicate borrower IDs | 0 |
+| Duplicate `id` values | 0 (`id` is Kaggle's row number, so this does not show that borrowers are distinct) |
+| Rows repeating an earlier row, ignoring `id` | 767 |
 | Target balance (`SeriousDlqin2yrs`) | Non-default: **93.32%** • Default: **6.68%** |
 | Invalid age (`age = 0`) | 1 record |
 | Utilization > 100% | 3,321 (2.21%) |
@@ -76,11 +77,11 @@ Rather than treating these observations as noise, they were preserved as potenti
 
 Borrowers flagged with `utilization_extreme_flag = True` exhibited a **37.25% default rate**, compared with **5.99%** among all other borrowers.
 
-This represents a default rate more than **six times higher** than the overall portfolio baseline (**6.68%**) and emerged as one of the strongest early indicators of borrower risk.
+That is about **6.2×** the rate of the other borrowers and **5.6×** the overall portfolio baseline (**6.68%**).
 
 ---
 
-### 2. Delinquency Variables Measure the Same Underlying Behavior
+### 2. The Delinquency Variables Are Only Moderately Correlated
 
 The three delinquency variables—
 
@@ -88,9 +89,9 @@ The three delinquency variables—
 - 60–89 days past due
 - 90+ days past due
 
-show pairwise correlations ranging from **0.98 to 0.99**.
+show pairwise correlations of **0.98 to 0.99** across all borrowers. That result comes from the 269 borrowers whose three counts all hold the same placeholder code, 96 or 98. Without them, the correlations are **0.22 to 0.31**.
 
-These variables should therefore be interpreted as highly related behavioral indicators rather than independent predictors, informing the composite behavioral risk score developed in Phase 2.
+> **Correction, 22 December 2026:** this finding previously said the three variables measure the same underlying behavior. See README → Corrections.
 
 ---
 

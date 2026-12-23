@@ -25,7 +25,7 @@ Each dashboard uses a **1600 × 900** fixed-size layout for consistent presentat
 
 **File:** `data/processed/cs_training_exposure_scored.csv`
 
-This is the project's master analytical dataset and contains:
+This is the project's master analytical dataset. It is rebuilt locally by the notebooks and is not published. It contains:
 
 - Original borrower variables
 - Cleaned data
